@@ -1,32 +1,35 @@
 
-workflows:
-  emovision-ios:
-    name: EMOVISION iOS
-    max_build_duration: 60
-    instance_type: mac_mini_m2
+name: EMOVISION
 
-    scripts:
-      - name: Install XcodeGen
-        script: brew install xcodegen
+options:
+  bundleIdPrefix: com.emovision
 
-      - name: Generate Xcode project
-        script: xcodegen generate
+targets:
+  EMOVISION:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
 
-      - name: Build unsigned app
-        script: |
-          xcodebuild \
-            -project EMOVISION.xcodeproj \
-            -scheme EMOVISION \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO
+    sources:
+      - path: Sources
+        excludes:
+          - "*.png"
 
-      - name: Package IPA for TrollStore
-        script: |
-          mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/EMOVISION.app Payload/
-          zip -r EMOVISION.ipa Payload
+    resources:
+      - path: Sources/mascot.png
 
-    artifacts:
-      - EMOVISION.ipa
+    info:
+      properties:
+        UIBackgroundModes:
+          - audio
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.emovision.player
+        PRODUCT_NAME: EMOVISION
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: EMOVISION
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
