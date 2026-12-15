@@ -21,6 +21,7 @@ targets:
 
     settings:
       base:
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         PRODUCT_BUNDLE_IDENTIFIER: com.emovision.player
         PRODUCT_NAME: EMOVISION
         SWIFT_VERSION: "5.0"
