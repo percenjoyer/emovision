@@ -12,11 +12,6 @@ targets:
 
     sources:
       - path: Sources
-        excludes:
-          - "*.png"
-
-    resources:
-      - path: Sources/mascot.png
 
     info:
       properties:
