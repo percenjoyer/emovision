@@ -372,7 +372,7 @@ struct ContentView: View {
                 HStack { Text("UNDERGROUND"); Spacer(); Text("EST. 2026") }
             }
             .font(.system(size: 8, weight: .black, design: .monospaced))
-            .tracking(1)
+            .kerning(1)
             .foregroundColor(pink)
             .padding(15)
             Text("✶")
