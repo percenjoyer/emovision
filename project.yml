@@ -28,3 +28,4 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: EMOVISION
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+
