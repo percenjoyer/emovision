@@ -18,6 +18,11 @@ targets:
     resources:
       - path: Sources/mascot.png
 
+    info:
+      properties:
+        UIBackgroundModes:
+          - audio
+
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.emovision.player
@@ -28,4 +33,3 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: EMOVISION
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
-
